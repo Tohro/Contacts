@@ -8,7 +8,7 @@ namespace Contacts.Storages
 {
     public class UpdateContactStorage(DbContextContacts context) : IUpdateContactStorage
     {
-        public async Task<Contact> UpdateContactAsync(Guid id, string Name, string MobilePhone, string JobTitle, DateTime BirthDate, CancellationToken cancellationToken)
+        public async Task<Contact?> UpdateContactAsync(Guid id, string Name, string MobilePhone, string JobTitle, DateTime BirthDate, CancellationToken cancellationToken)
         {
             var contact = await context.Contacts
                 .FirstOrDefaultAsync(l => l.ID == id, cancellationToken);

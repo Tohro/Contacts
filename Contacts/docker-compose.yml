@@ -1,0 +1,29 @@
+networks:
+  app_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+
+  #------------------------------------------------------------ postgres
+services:
+  postgres:
+    container_name: ${NAME_POSTGRES}
+    image: postgres:17
+    restart: unless-stopped
+    ports:
+      - "${PG_OUTER_PORT}:${PG_INNER_PORT}"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # для Linux!
+    networks:
+      - app_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

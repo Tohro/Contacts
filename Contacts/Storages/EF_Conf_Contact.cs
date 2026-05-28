@@ -13,7 +13,12 @@ namespace Contacts.Storage
             builder.Property(c => c.Name).HasColumnName("Name").IsRequired();
             builder.Property(c => c.MobilePhone).HasColumnName("MobilePhone").IsRequired();
             builder.Property(c => c.JobTitle).HasColumnName("JobTitle").IsRequired();
-            builder.Property(c => c.BirthDate).HasColumnName("BirthDate").IsRequired();
+            builder.Property(c => c.BirthDate)
+                .HasColumnName("BirthDate")
+                .IsRequired()
+                .HasConversion(
+                    v => DateTime.SpecifyKind(v, DateTimeKind.Utc),
+                    v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
         }
     }
 }

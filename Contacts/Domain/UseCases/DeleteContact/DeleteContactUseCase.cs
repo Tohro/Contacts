@@ -4,10 +4,10 @@ using Contacts.Models;
 namespace Contacts.Domain.UseCases.DeleteContact
 {
     public class DeleteContactUseCase(
-        ILogger<CreateContactUseCase> logger,
+        ILogger<DeleteContactUseCase> logger,
         IUnitOfWork unitOfWork)
     {
-        public async Task<Contact> DeleteContactAsync(Guid id, CancellationToken cancellationToken)
+        public async Task<Contact?> DeleteContactAsync(Guid id, CancellationToken cancellationToken)
         {
             await using var scope = await unitOfWork.StartScope(cancellationToken);
 

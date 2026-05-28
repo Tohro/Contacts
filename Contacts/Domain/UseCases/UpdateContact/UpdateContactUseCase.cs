@@ -8,7 +8,7 @@ namespace Contacts.Domain.UseCases.UpdateContact
         ILogger<UpdateContactUseCase> logger,
         IUnitOfWork unitOfWork)
     {
-        public async Task<Contact> UpdateContactAsync(Guid Id, string Name, string MobilePhone, string JobTitle, DateTime BirthDate, CancellationToken cancellationToken)
+        public async Task<Contact?> UpdateContactAsync(Guid Id, string Name, string MobilePhone, string JobTitle, DateTime BirthDate, CancellationToken cancellationToken)
         {
 
             await using var scope = await unitOfWork.StartScope(cancellationToken);

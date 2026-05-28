@@ -1,3 +1,15 @@
+using Contacts.Domain;
+using Contacts.Domain.UseCases.CreateContact;
+using Contacts.Domain.UseCases.GetContacts;
+using Contacts.Domain.UseCases.UpdateContact;
+using Contacts.Domain.UseCases.DeleteContact;
+using Contacts.Storage;
+using Contacts.Storages;
+using Microsoft.EntityFrameworkCore;
+
+
+
+
 namespace Contacts
 {
     public class Program
@@ -9,7 +21,28 @@ namespace Contacts
             // Add services to the container.
             builder.Services.AddRazorPages();
 
+            var Connection = builder.Configuration.GetConnectionString("Postgres");
+            builder.Services.AddDbContextPool<DbContextContacts>(x => x.UseNpgsql(Connection));
+
+
+            builder.Services.AddTransient<DbContextContacts>();
+
+            builder.Services.AddScoped<ICreateContactStorage, CreateContactStorage>()
+                .AddScoped<IGetAllContactsStorage, GetAllContactsStorage>()
+                .AddScoped<IUpdateContactStorage, UpdateContactStorage>()
+                .AddScoped<IDeleteContactStorage, DeleteContactStorage>();
+
+
+            builder.Services.AddScoped<CreateContactUseCase>()
+                .AddScoped<GetAllContactsUseCase>()
+                .AddScoped<UpdateContactUseCase>()
+                .AddScoped<DeleteContactUseCase>();
+
+            builder.Services.AddSingleton<IUnitOfWork>(s => new UnitOfWork(s));
+
             var app = builder.Build();
+
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
