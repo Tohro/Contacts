@@ -27,3 +27,23 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+        #--------------------------------------------------------- web
+  contacts_web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${NAME_CONTAINER_API}
+    restart: unless-stopped
+    ports:
+      - "${PORT_OUTER}:${PORT_INNER}"
+    environment:
+      'ASPNETCORE_ENVIRONMENT': '${ASPNETCORE_ENVIRONMENT}'
+      'ASPNETCORE_URLS': 'http://+:${PORT_OUTER}'
+      'CORS__AllowedOrigins': '${CORS__AllowedOrigins}'
+      'ConnectionStrings__Postgres': "Server=postgres;Port=${PG_INNER_PORT};Database=${DATABASE};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app_network
